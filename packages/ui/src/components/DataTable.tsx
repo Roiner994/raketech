@@ -49,6 +49,7 @@ export function DataTable({ products, onEdit, onDelete, onToggleFeatured }: Data
   const [search, setSearch] = useState('');
   const [sortKey, setSortKey] = useState<SortKey>('title');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
+  const [pendingDelete, setPendingDelete] = useState<TableProduct | null>(null);
 
   const toggleSort = (key: SortKey) => {
     updatePage(1);
@@ -213,7 +214,7 @@ export function DataTable({ products, onEdit, onDelete, onToggleFeatured }: Data
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
-                        onClick={() => onDelete?.(product.id)}
+                        onClick={() => setPendingDelete(product)}
                         aria-label={`Eliminar ${product.title}`}
                         className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-400 transition-colors hover:border-red-400/30 hover:text-red-400"
                       >
@@ -258,6 +259,48 @@ export function DataTable({ products, onEdit, onDelete, onToggleFeatured }: Data
             >
               <ChevronRight className="h-4 w-4" />
             </button>
+          </div>
+        </div>
+      )}
+
+      {pendingDelete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-product-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setPendingDelete(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#0F1B2D] p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 id="delete-product-title" className="text-lg font-bold text-white">
+              ¿Eliminar producto?
+            </h3>
+            <p className="mt-2 text-sm text-slate-300">
+              Vas a eliminar <span className="font-semibold text-white">{pendingDelete.title}</span> del catálogo. Esta acción no se puede deshacer.
+            </p>
+            <div className="mt-6 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setPendingDelete(null)}
+                className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-slate-800 hover:text-white"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const idToDelete = pendingDelete.id;
+                  setPendingDelete(null);
+                  onDelete?.(idToDelete);
+                }}
+                className="rounded-xl bg-red-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-red-500"
+              >
+                Sí, eliminar
+              </button>
+            </div>
           </div>
         </div>
       )}

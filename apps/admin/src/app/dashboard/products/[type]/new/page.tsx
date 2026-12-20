@@ -10,14 +10,14 @@ export default function NewProductPage() {
   const productType = params.type as string;
 
   useEffect(() => {
-    if (productType !== 'digital' && productType !== 'physical') {
-      router.replace('/dashboard/digital');
+    if (productType !== 'physical') {
+      router.replace('/dashboard/physical');
     }
   }, [productType, router]);
 
-  if (productType !== 'digital' && productType !== 'physical') {
+  if (productType !== 'physical') {
     return null;
   }
 
-  return <ProductEditorPage productType={productType} />;
+  return <ProductEditorPage productType="physical" />;
 }

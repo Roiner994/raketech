@@ -2,8 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { LoginCard } from "@raketech/ui";
-import { onAuthStateChanged, signInWithEmailAndPassword } from "firebase/auth";
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+} from "firebase/auth";
 import { useRouter } from "next/navigation";
+import {
+  getClientAllowedAdminEmails,
+  isAllowedAdminEmail,
+} from "@/lib/adminAuth";
 import { auth } from "@/lib/firebase";
 
 export default function AdminLoginPage() {
@@ -12,9 +20,15 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const allowedAdmins = getClientAllowedAdminEmails();
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        router.replace("/dashboard/digital");
+      if (!user) return;
+
+      if (isAllowedAdminEmail(user.email, allowedAdmins)) {
+        router.replace("/dashboard/physical");
+      } else {
+        void signOut(auth);
+        setError("Esta cuenta no tiene permisos de administración.");
       }
     });
 
@@ -26,8 +40,19 @@ export default function AdminLoginPage() {
     setError("");
 
     try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
-      router.replace("/dashboard/digital");
+      const credential = await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      );
+      const allowedAdmins = getClientAllowedAdminEmails();
+      if (!isAllowedAdminEmail(credential.user.email, allowedAdmins)) {
+        await signOut(auth);
+        setError("Esta cuenta no tiene permisos de administración.");
+        return;
+      }
+
+      router.replace("/dashboard/physical");
     } catch (loginError) {
       console.error("Admin login failed:", loginError);
       setError("Credenciales inválidas o usuario sin permisos.");

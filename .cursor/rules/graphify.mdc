@@ -1,0 +1,12 @@
+---
+description: graphify knowledge graph context for Raketech 3D
+alwaysApply: true
+---
+
+This project has a graphify knowledge graph at `graphify-out/`.
+
+**Before scanning many files with Grep or Read, use Graphify first:**
+- Read `graphify-out/GRAPH_REPORT.md` for architecture hubs and communities.
+- Run `graphify query "<question>"` for scoped subgraphs.
+- Run `graphify path "<A>" "<B>"` or `graphify explain "<concept>"` to check cross-file dependencies before editing.
+- After modifying code, run `npm run graph:update` (AST-only, no API cost) to keep the graph up to date.

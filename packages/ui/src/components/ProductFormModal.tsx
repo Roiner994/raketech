@@ -597,7 +597,7 @@ export function ProductFormModal({
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
                         {uploadState.active
-                          ? 'Estamos procesando y subiendo las imágenes a Firebase.'
+                          ? 'Estamos procesando y subiendo las imágenes al almacenamiento.'
                           : 'Compatible con PNG, JPG y WEBP. Las imágenes se subirán al guardar el producto.'}
                       </p>
                       {!uploadState.active ? (

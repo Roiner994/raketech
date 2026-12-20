@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   X, 
   ShoppingCart, 
@@ -12,7 +12,7 @@ import {
   Star
 } from 'lucide-react';
 import Image from 'next/image';
-import type { ProductDetail } from '@raketech/ui';
+import { sanitizeRichHtml, type ProductDetail } from '@raketech/ui';
 
 interface PhysicalProductModalProps {
   product: ProductDetail | null;
@@ -21,24 +21,20 @@ interface PhysicalProductModalProps {
   onAddToCart: (product: ProductDetail, quantity: number) => void;
 }
 
-export function PhysicalProductModal({
+export function PhysicalProductModal(props: PhysicalProductModalProps) {
+  if (!props.product) return null;
+  return <PhysicalProductModalContent key={props.product.id} {...props} product={props.product} />;
+}
+
+function PhysicalProductModalContent({
   product,
   isOpen,
   onClose,
   onAddToCart,
-}: PhysicalProductModalProps) {
+}: Omit<PhysicalProductModalProps, 'product'> & { product: ProductDetail }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [isZoomed, setIsZoomed] = useState(false);
-  
-  // Reset state when product changes
-  useEffect(() => {
-    if (product) {
-      setActiveImageIndex(0);
-      setQuantity(1);
-      setIsZoomed(false);
-    }
-  }, [product?.id]);
 
   // Lock scroll when open
   useEffect(() => {
@@ -51,8 +47,6 @@ export function PhysicalProductModal({
       document.body.style.overflow = '';
     };
   }, [isOpen]);
-
-  if (!product) return null;
 
   const gallery = product.gallery && product.gallery.length > 0 
     ? product.gallery 
@@ -259,7 +253,7 @@ export function PhysicalProductModal({
                       <div className="py-2 bg-[var(--bg-secondary)]/30 rounded-2xl p-6 border border-[var(--border-subtle)]">
                         <div 
                           className="prose prose-slate max-w-none prose-p:text-[var(--text-secondary)] prose-p:leading-relaxed prose-li:text-[var(--text-secondary)] prose-strong:text-[var(--text-primary)] prose-ul:list-disc prose-ul:pl-4 prose-p:my-2"
-                          dangerouslySetInnerHTML={{ __html: product.featuresHtml }} 
+                          dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(product.featuresHtml) }} 
                         />
                       </div>
                     </div>

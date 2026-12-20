@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { getStorefrontTheme } from "@/lib/storefrontTheme";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Raketech 3D — Studio 3D Print",
@@ -21,8 +28,17 @@ export default async function RootLayout({
   const theme = await getStorefrontTheme("physical");
 
   return (
-    <html lang="es" data-theme={theme} suppressHydrationWarning style={{ colorScheme: theme }}>
-      <body className="bg-[var(--bg-primary)] font-sans text-[var(--text-primary)] antialiased" suppressHydrationWarning>
+    <html
+      lang="es"
+      data-theme={theme}
+      className={inter.variable}
+      suppressHydrationWarning
+      style={{ colorScheme: theme }}
+    >
+      <body
+        className="bg-[var(--bg-primary)] font-[family-name:var(--font-inter)] text-[var(--text-primary)] antialiased"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

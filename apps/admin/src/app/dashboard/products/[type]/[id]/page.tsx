@@ -11,14 +11,14 @@ export default function EditProductPage() {
   const productId = params.id as string;
 
   useEffect(() => {
-    if (productType !== 'digital' && productType !== 'physical') {
-      router.replace('/dashboard/digital');
+    if (productType !== 'physical') {
+      router.replace('/dashboard/physical');
     }
   }, [productType, router]);
 
-  if (productType !== 'digital' && productType !== 'physical') {
+  if (productType !== 'physical') {
     return null;
   }
 
-  return <ProductEditorPage productType={productType} productId={productId} />;
+  return <ProductEditorPage productType="physical" productId={productId} />;
 }

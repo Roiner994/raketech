@@ -5,6 +5,10 @@ import { AdminSidebar } from "@raketech/ui";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { Menu } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import {
+  getClientAllowedAdminEmails,
+  isAllowedAdminEmail,
+} from "@/lib/adminAuth";
 import { auth } from "@/lib/firebase";
 
 export default function DashboardLayout({
@@ -16,13 +20,18 @@ export default function DashboardLayout({
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const router = useRouter();
   const pathname = usePathname();
-  const digitalActive = pathname === "/dashboard/digital" || pathname.startsWith("/dashboard/products/digital");
-  const physicalActive = pathname === "/dashboard/physical" || pathname.startsWith("/dashboard/products/physical");
+  const physicalActive =
+    pathname === "/dashboard/physical" ||
+    pathname.startsWith("/dashboard/products/physical");
   const settingsActive = pathname === "/dashboard/settings";
 
   useEffect(() => {
+    const allowedAdmins = getClientAllowedAdminEmails();
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (!user) {
+      if (!user || !isAllowedAdminEmail(user.email, allowedAdmins)) {
+        if (user) {
+          void signOut(auth);
+        }
         router.replace("/");
       } else {
         setIsCheckingSession(false);
@@ -52,9 +61,18 @@ export default function DashboardLayout({
     <div className="flex h-screen overflow-hidden bg-[#0B1120]">
       <AdminSidebar
         links={[
-          { label: "Juegos Digitales", href: "/dashboard/digital", icon: "games", active: digitalActive },
-          { label: "Impresiones 3D", href: "/dashboard/physical", icon: "print", active: physicalActive },
-          { label: "Configuración", href: "/dashboard/settings", icon: "settings", active: settingsActive },
+          {
+            label: "Impresiones 3D",
+            href: "/dashboard/physical",
+            icon: "print",
+            active: physicalActive,
+          },
+          {
+            label: "Configuración",
+            href: "/dashboard/settings",
+            icon: "settings",
+            active: settingsActive,
+          },
         ]}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -65,11 +83,12 @@ export default function DashboardLayout({
         <header className="md:hidden h-14 border-b border-slate-800 bg-[#1E293B] flex items-center px-4 gap-3 shrink-0">
           <button
             onClick={() => setSidebarOpen(true)}
+            aria-label="Abrir menú lateral"
             className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <span className="text-sm font-bold text-white">Raketech Admin</span>
+          <span className="text-sm font-bold text-white">Raketech 3D Admin</span>
         </header>
         <main className="flex-1 overflow-auto">{children}</main>
       </div>

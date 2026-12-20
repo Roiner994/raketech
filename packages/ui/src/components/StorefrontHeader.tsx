@@ -13,6 +13,7 @@ interface StorefrontHeaderProps {
   cartCount?: number;
   cartTotal?: number;
   onCartClick?: () => void;
+  onSearchClick?: () => void;
   searchLabel?: string;
   brandMark?: React.ReactNode;
   brandName?: string;
@@ -28,6 +29,7 @@ export function StorefrontHeader({
   cartCount = 0,
   cartTotal = 0,
   onCartClick,
+  onSearchClick,
   searchLabel = 'Buscar productos',
   brandMark,
   brandName,
@@ -89,12 +91,16 @@ export function StorefrontHeader({
         </nav>
 
         <div className="flex items-center gap-4">
-          <button
-            aria-label={searchLabel}
-            className="hidden h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-glass)] text-[var(--text-secondary)] transition-all hover:bg-[var(--surface-glass-strong)] hover:text-[var(--text-primary)] hover:shadow-lg sm:flex"
-          >
-            <Search className="h-5 w-5" />
-          </button>
+          {onSearchClick && (
+            <button
+              type="button"
+              onClick={onSearchClick}
+              aria-label={searchLabel}
+              className="hidden h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-glass)] text-[var(--text-secondary)] transition-all hover:bg-[var(--surface-glass-strong)] hover:text-[var(--text-primary)] hover:shadow-lg sm:flex"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+          )}
 
           <button
             onClick={onCartClick}

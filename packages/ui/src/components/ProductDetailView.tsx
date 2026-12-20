@@ -11,6 +11,7 @@ import {
   Truck,
 } from 'lucide-react';
 import type { StorefrontGridProduct } from './StorefrontProductGrid';
+import { sanitizeRichHtml } from '../lib/sanitizeHtml';
 
 // ─── Extended product detail type ─────────────────────────────────────────────
 
@@ -273,7 +274,7 @@ function ProductDetailViewInner({ product, onAddToCart, isPage }: ProductDetailV
           <div className="mt-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-detail-card)] p-5">
             <div 
               className="prose max-w-none text-[var(--text-secondary)] prose-headings:text-[var(--text-primary)] prose-p:text-[var(--text-secondary)] prose-li:text-[var(--text-secondary)] prose-a:text-[var(--accent-primary)] prose-strong:text-[var(--text-primary)]"
-              dangerouslySetInnerHTML={{ __html: product.featuresHtml }} 
+              dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(product.featuresHtml) }} 
             />
           </div>
         ) : product.features && product.features.length > 0 ? (

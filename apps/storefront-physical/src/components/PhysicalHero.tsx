@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Shield, Sparkles, Zap, Box, Layers, Cpu, Grid, MessageCircle } from "lucide-react";
+import { Shield, Sparkles, Zap, Box, Cpu, Grid, MessageCircle } from "lucide-react";
 
 const heroFeatures = [
   {
@@ -105,7 +105,9 @@ export function PhysicalHero() {
                 </a>
 
                 <a
-                  href="#custom"
+                  href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "584227180378"}?text=${encodeURIComponent("¡Hola! Quiero solicitar un diseño 3D personalizado.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex h-11 w-[200px] items-center justify-center rounded-xl border-2 border-[var(--accent-primary)] bg-white/40 px-4 text-[0.78rem] font-black uppercase tracking-wider text-[var(--accent-primary)] backdrop-blur-sm transition-all duration-300 hover:bg-[var(--accent-primary)] hover:text-white dark:bg-transparent sm:w-auto lg:h-12 lg:text-[0.86rem]"
                 >
                   <div className="flex items-center gap-2">

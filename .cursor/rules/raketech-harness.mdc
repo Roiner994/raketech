@@ -1,0 +1,12 @@
+---
+description: Raketech 3D agile workflow, frontend quality, security and performance rules
+alwaysApply: true
+---
+
+Follow `AGENTS.md`, `docs/harness/semaforo.md`, and `docs/harness/formato-tareas.md`:
+1. Build frontend features, UI components, filters, and styling freely with clean, modular, high-performance code (🟢 Green — do not add unnecessary friction).
+2. When asked to create or normalize tasks for the Notion Board, follow `docs/harness/formato-tareas.md` (`/tarea-crear` and `/tarea-normalizar`): inspect the codebase read-only via `graphify-out/` first, add size `(S)/(M)/(L)`, verifiable acceptance criteria, test steps, and wait for "ok" before editing Notion.
+3. Before building a large new module or modifying/removing existing features (🟡 Yellow), briefly ask the collaborator in simple Spanish what they want to achieve and why so you design a clean solution first; once clear, implement smoothly without needing to ping Roiner.
+4. Only pause and use `/aviso-roiner` (🔴 Red) if a request is not viable / does not make sense technically or for the product, or if it touches real security boundaries (`firestore.rules`, `storage.rules`, `adminAuth.ts`, `verifyFirebaseIdToken.ts`, `apps/admin/src/app/api/**`, `apps/admin/src/lib/r2/**`, `sanitizeHtml.ts`, `scripts/seed_firestore.mjs`).
+5. Communicate in neutral Spanish with tuteo (no voseo). Follow `docs/PERFORMANCE_AND_MOBILE.md` and run `npm run check && npm run build` before finishing.
+6. Never commit directly to `main` and never commit `.env.local` or secrets.

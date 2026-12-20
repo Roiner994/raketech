@@ -179,9 +179,9 @@ export function StorefrontSettingsPage({ storefronts }: StorefrontSettingsPagePr
               Volver al dashboard
             </Link>
             <div>
-              <h1 className="text-3xl font-black text-white">Settings</h1>
+              <h1 className="text-3xl font-black text-white">Configuración</h1>
               <p className="mt-1 max-w-2xl text-sm text-slate-400">
-                Cambia aquí el tema público de ambos proyectos. Cada storefront guarda su configuración por separado en Firebase.
+                Cambia aquí el tema público de la tienda 3D. La configuración se guarda en Firestore y se refleja en vivo.
               </p>
             </div>
           </div>

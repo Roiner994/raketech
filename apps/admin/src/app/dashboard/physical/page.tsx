@@ -134,8 +134,6 @@ export default function PhysicalDashboardPage() {
         <StatsCard
           label="Productos en Catálogo"
           value={stats.active}
-          trend="1 nuevo"
-          trendPositive
           icon={<Package className="w-4 h-4" />}
         />
         <StatsCard
