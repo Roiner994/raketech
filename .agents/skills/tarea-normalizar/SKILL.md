@@ -12,6 +12,10 @@ Adapta tarjetas informales del **Board de Tareas de Raketech 3D en Notion** para
 ## Referencia
 Lee `docs/harness/formato-tareas.md` y `docs/harness/semaforo.md`.
 
+- **Board de Notion:** `https://app.notion.com/p/43c877b2c078815a9d80d626440d8e45`
+- **Data Source ID:** `collection://43c877b2-c078-812a-b347-000bcb86ebb6`
+- **Home del proyecto:** `https://app.notion.com/p/43c877b2c07881998b2df4ba78e837ed`
+
 ## Pasos
 
 1. **Identifica qué tarjeta(s) normalizar:** un enlace/título de Notion, texto pegado por la persona o todas las tarjetas en estado `Por normalizar` del Board de Raketech 3D.

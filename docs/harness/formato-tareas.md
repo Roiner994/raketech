@@ -2,6 +2,11 @@
 
 Estándar común para crear y normalizar tareas en el **Tablero de Tareas de Raketech 3D en Notion**, de modo que cuando la colaboradora pida una nueva funcionalidad o cuando un agente/dev tome la tarjeta, tenga toda la información necesaria sin adivinar ni retrabajar.
 
+- **Home del proyecto en Notion:** `https://app.notion.com/p/43c877b2c07881998b2df4ba78e837ed` (`Cerebro / 📁 Proyectos / Raketech 3D`)
+- **Tablero de Tareas (DB):** `https://app.notion.com/p/43c877b2c078815a9d80d626440d8e45`
+- **Data Source (para MCP de Notion):** `collection://43c877b2-c078-812a-b347-000bcb86ebb6`
+- **Prefijo de IDs:** `RK3D` (ej. `RK3D-1`, criterios `RK3D-N-1`, `RK3D-N-2`…)
+
 ---
 
 ## 1. Tallas (`S` / `M` / `L`)

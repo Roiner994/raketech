@@ -12,6 +12,10 @@ Convierte una idea, mejora o bug contado en lenguaje natural en una tarjeta clar
 ## Referencia
 Lee `docs/harness/formato-tareas.md` y `docs/harness/semaforo.md`.
 
+- **Board de Notion:** `https://app.notion.com/p/43c877b2c078815a9d80d626440d8e45`
+- **Data Source ID:** `collection://43c877b2-c078-812a-b347-000bcb86ebb6`
+- **Home del proyecto:** `https://app.notion.com/p/43c877b2c07881998b2df4ba78e837ed`
+
 ## Pasos
 
 1. **Escucha la idea tal como la cuente la persona** (puede ser informal o en audio dictado; no le pidas llenar campos).
