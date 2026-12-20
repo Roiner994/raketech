@@ -1,18 +1,46 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Lista explícita de correos con rol de administración.
+    // Para habilitar una cuenta nueva (p. ej. colaboradora), agrégala aquí
+    // y a las variables ADMIN_EMAILS / NEXT_PUBLIC_ADMIN_EMAILS en apps/admin.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'admiraketech@gmail.com'
+        ];
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['title', 'price', 'type'])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 200
+        && data.price is number
+        && data.price >= 0
+        && data.type in ['physical', 'digital'];
+    }
+
+    // Catálogo de productos: lectura pública, escritura solo admin con estructura mínima válida.
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidProduct(request.resource.data);
+      allow update: if isAdmin() && isValidProduct(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Configuración visual de tiendas (tema dark/light): lectura pública, escritura solo admin.
+    match /storefrontSettings/{storefrontId} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && storefrontId in ['physical', 'digital']
+        && request.resource.data.theme in ['dark', 'light'];
+    }
+
+    // Cualquier colección futura queda cerrada por defecto hasta definir sus reglas explícitas.
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 5, 31);
+      allow read, write: if false;
     }
   }
 }

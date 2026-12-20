@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowRight, Plus, Eye, ShoppingCart } from 'lucide-react';
+import { Eye, ShoppingCart } from 'lucide-react';
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -49,8 +49,6 @@ export interface StorefrontProductGridProps {
 export function StorefrontProductGrid({
   title,
   subtitle,
-  viewAllLabel = 'Ver todos',
-  viewAllHref,
   products,
   onAddToCart,
   onViewDetail,

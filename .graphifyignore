@@ -1,0 +1,7 @@
+# Ignore third-party skill datasets/scripts and raw product/hero images
+.agents/skills/ui-ux-pro-max/
+.agents/skills/frontend-design/
+apps/*/public/
+.next/
+node_modules/
+graphify-out/

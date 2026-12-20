@@ -14,39 +14,22 @@ export type { BadgeVariant } from './components/ui/Badge';
 export { Toggle } from './components/ui/Toggle';
 
 // ─── Storefront Components ───────────────────────────────────────────────────
-export { Navbar } from './components/Navbar';
-export type { NavLink } from './components/Navbar';
-
-export { HeroBanner } from './components/HeroBanner';
-export { ProductCard } from './components/ProductCard';
-export type { ProductCardData } from './components/ProductCard';
 export { StorefrontHeader } from './components/StorefrontHeader';
 export type { StorefrontNavLink } from './components/StorefrontHeader';
-export { StorefrontHeroGrid } from './components/StorefrontHeroGrid';
-export type { StorefrontHeroItem } from './components/StorefrontHeroGrid';
-export { StorefrontFeaturedCarousel } from './components/StorefrontFeaturedCarousel';
-export { StorefrontShowcaseCard } from './components/StorefrontShowcaseCard';
-export type { StorefrontShowcaseCardProps } from './components/StorefrontShowcaseCard';
 export { StorefrontProductGrid } from './components/StorefrontProductGrid';
 export type { StorefrontProductGridProps, StorefrontGridProduct } from './components/StorefrontProductGrid';
-export { StorefrontThemeBootstrap } from './components/StorefrontThemeBootstrap';
 export { StorefrontThemeLoadingShell } from './components/StorefrontThemeLoadingShell';
-export { ProductDetailModal } from './components/ProductDetailModal';
-export type { ProductDetailModalProps, ProductDetail } from './components/ProductDetailModal';
 export { ProductDetailView } from './components/ProductDetailView';
-export type { ProductDetailViewProps } from './components/ProductDetailView';
+export type { ProductDetailViewProps, ProductDetail } from './components/ProductDetailView';
 export { StorefrontFooter } from './components/StorefrontFooter';
 export type { StorefrontFooterColumn, SocialLink } from './components/StorefrontFooter';
-
 export { CartDrawer } from './components/CartDrawer';
-export { Footer } from './components/Footer';
 
 // ─── Admin Components ────────────────────────────────────────────────────────
 export { AdminSidebar } from './components/AdminSidebar';
 export type { SidebarLink } from './components/AdminSidebar';
 
 export { StatsCard } from './components/StatsCard';
-export { DigitalDashboardHero } from './components/DigitalDashboardHero';
 export { DataTable } from './components/DataTable';
 export type { TableProduct } from './components/DataTable';
 
@@ -61,7 +44,6 @@ export { ToastList } from './components/Toast';
 export { useCart } from './hooks/useCart';
 export type { CartItem, UseCartReturn } from './hooks/useCart';
 
-// ─── Toast Hooks ─────────────────────────────────────────────────────────────
 export { useToast } from './hooks/useToast';
 export type { Toast, ToastVariant, UseToastReturn } from './hooks/useToast';
 
@@ -74,9 +56,10 @@ export {
 } from './lib/storefrontTheme';
 export type { StorefrontId, StorefrontTheme } from './lib/storefrontTheme';
 
-// ─── Product images ──────────────────────────────────────────────────────────
+// ─── Product images & HTML sanitization ──────────────────────────────────────
 export {
   isUnusableProductImageUrl,
   resolveProductGallery,
   resolveProductImageUrl,
 } from './lib/productImageUrl';
+export { sanitizeRichHtml } from './lib/sanitizeHtml';

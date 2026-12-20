@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import {
   CartDrawer,
   StorefrontFooter,
@@ -13,6 +14,14 @@ import {
 } from "@raketech/ui";
 import { useRouter } from "next/navigation";
 import { NAV_LINKS, mapPhysicalFirestoreProduct } from "@/lib/products";
+import {
+  STORE_DESCRIPTION,
+  STORE_FOOTER_COLUMNS,
+  STORE_NAME,
+  STORE_SOCIAL_LINKS,
+  STORE_SUBTITLE,
+  WHATSAPP_NUMBER,
+} from "@/lib/storeConfig";
 import type { StorefrontGridProduct, ProductDetail } from "@raketech/ui";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
@@ -42,7 +51,7 @@ export default function PhysicalCatalogPage() {
         setIsLoading(false);
       }
     };
-    fetchProducts();
+    void fetchProducts();
   }, []);
 
   const handleAdd = (product: StorefrontGridProduct, quantity: number = 1, variant?: string) => {
@@ -57,17 +66,13 @@ export default function PhysicalCatalogPage() {
     });
 
     toast.showToast("Producto agregado al carrito", {
-      description: `${quantity}x ${product.name}${variant ? ` (${variant})` : ''}`,
+      description: `${quantity}x ${product.name}${variant ? ` (${variant})` : ""}`,
       variant: "success",
     });
   };
 
   if (isLoading) {
-    return (
-      <StorefrontThemeLoadingShell
-        title="Cargando catálogo 3D"
-      />
-    );
+    return <StorefrontThemeLoadingShell title="Cargando catálogo 3D" />;
   }
 
   return (
@@ -79,16 +84,30 @@ export default function PhysicalCatalogPage() {
         onRemove={cart.removeItem}
         onUpdateQuantity={cart.updateQuantity}
         total={cart.total}
-        whatsappNumber="1234567890"
-        storeName="Raketech 3D"
+        whatsappNumber={WHATSAPP_NUMBER}
+        storeName={STORE_NAME}
       />
 
-      <main className="min-h-screen pt-20">
+      <main className="min-h-screen">
         <StorefrontHeader
           links={NAV_LINKS}
           cartCount={cart.itemCount}
           cartTotal={cart.total}
           onCartClick={() => setIsCartOpen(true)}
+          brandHref="/"
+          welcomeMessage={{
+            title: STORE_NAME,
+            subtitle: STORE_SUBTITLE,
+          }}
+          brandMark={
+            <Image
+              src="/images/raketech_logo.png"
+              alt="Raketech 3D Logo"
+              width={44}
+              height={44}
+              className="object-contain rounded-xl"
+            />
+          }
         />
 
         <div className="mx-auto max-w-[1640px] px-4 py-8 sm:px-6 lg:px-8">
@@ -102,27 +121,21 @@ export default function PhysicalCatalogPage() {
         </div>
 
         <StorefrontFooter
-          storeName="Raketech 3D"
-          description="Accesorios impresos en 3D para consolas y escritorios, con materiales elegidos para durar y un acabado que se siente premium."
-          whatsappNumber="1234567890"
-          columns={[
-            {
-              title: "Piezas",
-              links: [
-                { label: "Bases para consola", href: "#" },
-                { label: "Soportes de escritorio", href: "#" },
-                { label: "Diseños personalizados", href: "#" },
-              ],
-            },
-            {
-              title: "Materiales",
-              links: [
-                { label: "PLA+", href: "#" },
-                { label: "PETG", href: "#" },
-                { label: "Resina", href: "#" },
-              ],
-            },
-          ]}
+          storeName={STORE_NAME}
+          subtitle={STORE_SUBTITLE}
+          description={STORE_DESCRIPTION}
+          whatsappNumber={WHATSAPP_NUMBER}
+          socialLinks={STORE_SOCIAL_LINKS}
+          brandMark={
+            <Image
+              src="/images/raketech_logo.png"
+              alt="Raketech 3D Logo"
+              width={56}
+              height={56}
+              className="object-contain rounded-xl"
+            />
+          }
+          columns={STORE_FOOTER_COLUMNS}
         />
       </main>
 

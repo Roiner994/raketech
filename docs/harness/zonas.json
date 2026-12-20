@@ -1,0 +1,60 @@
+{
+  "_comment": "Mapa ligero de zonas para el hook automático (ver docs/harness/zonas.md). El frontend no tiene bloqueos; solo protege seguridad real.",
+  "default": null,
+  "zonas": [
+    {
+      "color": "rojo",
+      "nombre": "Reglas de seguridad Firebase",
+      "por_que": "Controla permisos públicos y privados en Firestore y Storage.",
+      "rutas": [
+        "firestore.rules",
+        "storage.rules"
+      ]
+    },
+    {
+      "color": "rojo",
+      "nombre": "Permisos y validación de admin",
+      "por_que": "Define qué cuentas tienen acceso administrativo y cómo se validan los tokens.",
+      "rutas": [
+        "apps/admin/src/lib/adminAuth.ts",
+        "apps/admin/src/lib/verifyFirebaseIdToken.ts"
+      ]
+    },
+    {
+      "color": "rojo",
+      "nombre": "API y credenciales Cloudflare R2",
+      "por_que": "Maneja validación de imágenes y claves privadas del bucket R2.",
+      "rutas": [
+        "apps/admin/src/app/api/**",
+        "apps/admin/src/lib/r2/**"
+      ]
+    },
+    {
+      "color": "rojo",
+      "nombre": "Sanitización anti-XSS",
+      "por_que": "Protege la tienda contra inyección de código en HTML enriquecido.",
+      "rutas": [
+        "packages/ui/src/lib/sanitizeHtml.ts"
+      ]
+    },
+    {
+      "color": "rojo",
+      "nombre": "Scripts de escritura en base de datos",
+      "por_que": "Puede sobrescribir documentos directamente en Firestore.",
+      "rutas": [
+        "scripts/seed_firestore.mjs"
+      ]
+    },
+    {
+      "color": "amarillo",
+      "nombre": "Dependencias y configuración de build",
+      "por_que": "Agrega o cambia librerías/build; revisa que no afecte la velocidad ni rompa Vercel.",
+      "rutas": [
+        "package.json",
+        "apps/*/package.json",
+        "packages/*/package.json",
+        "apps/*/next.config.ts"
+      ]
+    }
+  ]
+}

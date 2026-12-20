@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import {
@@ -14,9 +15,17 @@ import {
   useToast,
 } from '@raketech/ui';
 import { NAV_LINKS, mapPhysicalFirestoreProduct } from '@/lib/products';
-import type { ProductDetail } from "@raketech/ui";
-import { doc, getDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import {
+  STORE_DESCRIPTION,
+  STORE_FOOTER_COLUMNS,
+  STORE_NAME,
+  STORE_SOCIAL_LINKS,
+  STORE_SUBTITLE,
+  WHATSAPP_NUMBER,
+} from '@/lib/storeConfig';
+import type { ProductDetail } from '@raketech/ui';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
 
 export default function ProductPage() {
   const params = useParams();
@@ -33,26 +42,28 @@ export default function ProductPage() {
     const fetchProduct = async () => {
       try {
         setIsLoading(true);
-        const docRef = doc(db, "products", id);
+        const docRef = doc(db, 'products', id);
         const docSnap = await getDoc(docRef);
 
-        if (docSnap.exists()) {
+        if (docSnap.exists() && docSnap.data().type === 'physical') {
           setProduct(mapPhysicalFirestoreProduct(docSnap.id, docSnap.data()));
         } else {
           setProduct(null);
         }
       } catch (error) {
-        console.error("Error fetching product:", error);
+        console.error('Error fetching product:', error);
       } finally {
         setIsLoading(false);
       }
     };
-    fetchProduct();
+    if (id) {
+      void fetchProduct();
+    }
   }, [id]);
 
   const handleAdd = (qty: number, variant?: string) => {
     if (!product) return;
-    
+
     cart.addItem({
       id: product.id,
       title: product.name,
@@ -78,8 +89,8 @@ export default function ProductPage() {
         onRemove={cart.removeItem}
         onUpdateQuantity={cart.updateQuantity}
         total={cart.total}
-        whatsappNumber="1234567890"
-        storeName="Raketech 3D"
+        whatsappNumber={WHATSAPP_NUMBER}
+        storeName={STORE_NAME}
       />
 
       <main className="min-h-screen bg-[var(--bg-primary)]">
@@ -88,16 +99,30 @@ export default function ProductPage() {
           cartCount={cart.itemCount}
           cartTotal={cart.total}
           onCartClick={() => setIsCartOpen(true)}
+          brandHref="/"
+          welcomeMessage={{
+            title: STORE_NAME,
+            subtitle: STORE_SUBTITLE,
+          }}
+          brandMark={
+            <Image
+              src="/images/raketech_logo.png"
+              alt="Raketech 3D Logo"
+              width={44}
+              height={44}
+              className="object-contain rounded-xl"
+            />
+          }
         />
 
         <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
           {isLoading ? (
-            <StorefrontThemeLoadingShell
-              title="Cargando producto 3D"
-            />
+            <StorefrontThemeLoadingShell title="Cargando producto 3D" />
           ) : !product ? (
             <div className="flex flex-col items-center justify-center py-24">
-              <h1 className="text-4xl font-black text-[var(--text-primary)]">Producto no encontrado</h1>
+              <h1 className="text-4xl font-black text-[var(--text-primary)]">
+                Producto no encontrado
+              </h1>
               <button
                 onClick={() => router.push('/')}
                 className="mt-6 flex items-center gap-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
@@ -108,7 +133,6 @@ export default function ProductPage() {
             </div>
           ) : (
             <>
-              {/* Back button */}
               <button
                 onClick={() => router.push('/')}
                 className="group mb-8 flex items-center gap-2 text-sm font-bold text-[var(--text-muted)] transition-all hover:text-[var(--text-primary)]"
@@ -119,37 +143,31 @@ export default function ProductPage() {
                 Volver al Catálogo
               </button>
 
-              <ProductDetailView 
-                product={product!} 
+              <ProductDetailView
+                product={product}
                 onAddToCart={(_, qty, variant) => handleAdd(qty, variant)}
-                isPage 
+                isPage
               />
             </>
           )}
         </div>
 
         <StorefrontFooter
-          storeName="Raketech 3D"
-          description="Accesorios impresos en 3D para consolas y escritorios, con materiales elegidos para durar y un acabado que se siente premium."
-          whatsappNumber="1234567890"
-          columns={[
-            {
-              title: "Piezas",
-              links: [
-                { label: "Bases para consola", href: "/#products" },
-                { label: "Soportes de escritorio", href: "/#products" },
-                { label: "Diseños personalizados", href: "/#products" },
-              ],
-            },
-            {
-              title: "Materiales",
-              links: [
-                { label: "PLA+", href: "#" },
-                { label: "PETG", href: "#" },
-                { label: "Resina", href: "#" },
-              ],
-            },
-          ]}
+          storeName={STORE_NAME}
+          subtitle={STORE_SUBTITLE}
+          description={STORE_DESCRIPTION}
+          whatsappNumber={WHATSAPP_NUMBER}
+          socialLinks={STORE_SOCIAL_LINKS}
+          brandMark={
+            <Image
+              src="/images/raketech_logo.png"
+              alt="Raketech 3D Logo"
+              width={56}
+              height={56}
+              className="object-contain rounded-xl"
+            />
+          }
+          columns={STORE_FOOTER_COLUMNS}
         />
       </main>
 

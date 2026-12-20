@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
 import {
@@ -23,7 +23,7 @@ interface RichTextEditorProps {
   placeholder?: string;
 }
 
-const MenuBar = ({ editor }: { editor: any }) => {
+const MenuBar = ({ editor }: { editor: Editor | null }) => {
   if (!editor) {
     return null;
   }
@@ -146,7 +146,6 @@ export function RichTextEditor({
   label,
   value,
   onChange,
-  placeholder,
 }: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [StarterKit, Underline],
